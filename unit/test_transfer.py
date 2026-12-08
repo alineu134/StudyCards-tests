@@ -1,13 +1,15 @@
 import json
 import pytest
 from unittest.mock import Mock
+from backend import StudyCards
 from transfer import preview_import
 
 
 @pytest.fixture
 def app(tmp_path):
-    app = Mock()
-    app._file_path.return_value = str(tmp_path / "set.json")
+    app = StudyCards.__new__(StudyCards)
+    app.user_id = 1
+    app._file_path = Mock(return_value=str(tmp_path / "set.json"))
     return app
 
 
