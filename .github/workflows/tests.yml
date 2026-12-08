@@ -1,0 +1,35 @@
+name: StudyCards Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout tests
+        uses: actions/checkout@v4
+        with:
+          path: StudyCards-tests
+
+      - name: Checkout application
+        uses: actions/checkout@v4
+        with:
+          repository: alineu134/StudyCards
+          path: StudyCards
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r StudyCards/requirements.txt
+          python -m pip install -r StudyCards-tests/requirements.txt
+
+      - name: Run tests
+        working-directory: StudyCards-tests
+        run: python -m pytest -v --import-mode=importlib
